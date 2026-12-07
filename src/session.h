@@ -30,14 +30,20 @@ class KSMTP_EXPORT Session : public QObject
 
 public:
     /*!
+     * \value Disconnected The Session is not connected to the server.
+     * \value Ready (internal)
+     * \value Handshake (internal)
+     * \value NotAuthenticated The Session is ready for login, see KSmtp::LoginJob.
+     * \value Authenticated The Session is ready to send email, see KSmtp::SendJob.
+     * \value Quitting (internal)
      */
     enum State {
-        Disconnected = 0, /*!< The Session is not connected to the server. */
-        Ready, /*!< (internal) */
-        Handshake, /*!< (internal) */
-        NotAuthenticated, /*!< The Session is ready for login. @sa KSmtp::LoginJob */
-        Authenticated, /*!< The Session is ready to send email. @sa KSmtp::SendJob */
-        Quitting /*!< (internal) */
+        Disconnected = 0,
+        Ready,
+        Handshake,
+        NotAuthenticated,
+        Authenticated,
+        Quitting
     };
     Q_ENUM(State)
 

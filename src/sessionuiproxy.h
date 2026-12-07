@@ -25,6 +25,9 @@ namespace KSmtp
 class KSMTP_EXPORT SessionUiProxy
 {
 public:
+    /*!
+     * \typealias KSmtp::SessionUiProxy::Ptr
+     */
     using Ptr = QSharedPointer<SessionUiProxy>;
 
     /*!
