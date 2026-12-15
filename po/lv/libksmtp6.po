@@ -2,13 +2,14 @@
 # This file is distributed under the same license as the ksmtp package.
 #
 # SPDX-FileCopyrightText: 2024, 2026 Toms Trasūns <toms.trasuns@posteo.net>
+# SPDX-FileCopyrightText: 2026 Rihards Priedītis <rprieditis@gmail.com>
 msgid ""
 msgstr ""
 "Project-Id-Version: ksmtp\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-10-06 00:48+0000\n"
-"PO-Revision-Date: 2026-11-30 15:26+0200\n"
-"Last-Translator: Toms Trasuns <toms.trasuns@posteo.net>\n"
+"PO-Revision-Date: 2026-12-13 10:32+0200\n"
+"Last-Translator: Rihards Priedītis <rprieditis@gmail.com>\n"
 "Language-Team: Latvian <kde-i18n-doc@kde.org>\n"
 "Language: lv\n"
 "MIME-Version: 1.0\n"
@@ -41,12 +42,12 @@ msgstr "Servera kļūda: %1"
 #: job.cpp:75
 #, kde-format
 msgid "Connection to server lost."
-msgstr "Savienojums ar serveri ir pazudis."
+msgstr "Savienojums ar serveri ir zaudēts."
 
 #: loginjob.cpp:78
 #, kde-format
 msgid "Login"
-msgstr "Ierakstīties"
+msgstr "Pieteikšanās"
 
 #: loginjob.cpp:169
 #, kde-format
@@ -65,12 +66,12 @@ msgstr "Iztecējis pilnvaras termiņš"
 #: loginjob.cpp:272
 #, kde-format
 msgid "Login failed, cannot initialize the SASL library"
-msgstr "Ierakstīšanās neizdevās, jo nevar inicializēt SASL bibliotēku"
+msgstr "Pieteikšanās neizdevās, jo nevar inicializēt SASL bibliotēku"
 
 #: sendjob.cpp:58
 #, kde-format
 msgid "SendJob"
-msgstr "Nosūtīt uzdevumu"
+msgstr "Sūtīšanas uzdevums"
 
 #: sendjob.cpp:107
 #, kde-format
@@ -88,11 +89,11 @@ msgid ""
 "bytes. (Message size: %2 bytes.)"
 msgstr ""
 "Sistēma nevarēja nosūtīt ziņojumu, jo tā garums pārsniedz maksimālo atļauto "
-"izmēru, kas ir %1 baiti. (ziņojumu izmērs: %2 baiti.)"
+"izmēru, kas ir %1 baiti. (Ziņojuma izmērs: %2 baiti.)"
 
 #: sendjob.cpp:124
 #, kde-format
 msgid ""
 "The message requires UTF-8 email addresses, which the server does not "
 "support."
-msgstr "Vēstule lieto UTF-8 formāta e-pasta adresi, ko neatbalsta serveris."
+msgstr "Ziņojumam nepieciešamas UTF-8 e-pasta adreses, ko serveris neatbalsta."
