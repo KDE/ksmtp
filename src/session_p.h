@@ -42,7 +42,7 @@ public:
     [[nodiscard]] QSsl::SslProtocol negotiatedEncryption() const;
 
 public Q_SLOTS:
-    void handleSslError(const KSslErrorUiData &data);
+    void handleSslError(const QString &hostName, const QSslConfiguration &configuration, const QList<QSslError> &errors);
 
     void socketDisconnected();
     void encryptionNegotiationResult(bool encrypted, QSsl::SslProtocol version);

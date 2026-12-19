@@ -14,15 +14,16 @@
 #include <QCommandLineParser>
 
 #include <KIO/SslUi>
+#include <KSslErrorUiData>
 
 #include <iostream>
 
 class SessionUiProxy : public KSmtp::SessionUiProxy
 {
 public:
-    bool ignoreSslError(const KSslErrorUiData &errorData) override
+    bool ignoreSslError(const QString &hostName, const QSslConfiguration &configuration, const QList<QSslError> &errors) override
     {
-        return KIO::SslUi::askIgnoreSslErrors(errorData);
+        return KIO::SslUi::askIgnoreSslErrors(KSslErrorUiData(hostName, configuration, errors));
     }
 };
 

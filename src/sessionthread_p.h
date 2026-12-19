@@ -14,8 +14,6 @@
 #include <QSslSocket>
 #include <QThread>
 
-#include <ksslerroruidata.h>
-
 using namespace Qt::Literals::StringLiterals;
 
 class QFile;
@@ -49,7 +47,7 @@ public Q_SLOTS:
 Q_SIGNALS:
     void encryptionNegotiationResult(bool encrypted, QSsl::SslProtocol protocol);
     void responseReceived(const KSmtp::ServerResponse &response);
-    void sslError(const KSslErrorUiData &);
+    void sslError(const QString &hostName, const QSslConfiguration &configuration, const QList<QSslError> &errors);
 
 protected:
     void run() override;

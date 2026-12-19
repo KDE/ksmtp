@@ -214,8 +214,7 @@ void SessionThread::sslConnected()
         qCDebug(KSMTP_LOG) << "Initial SSL handshake failed. cipher.isNull() is" << cipher.isNull() << ", cipher.usedBits() is" << cipher.usedBits()
                            << ", the socket says:" << m_socket->errorString() << "and the list of SSL errors contains" << m_socket->sslHandshakeErrors().count()
                            << "items.";
-        KSslErrorUiData errorData(m_socket.get());
-        Q_EMIT sslError(errorData);
+        Q_EMIT sslError(m_socket->peerName(), m_socket->sslConfiguration(), m_socket->sslHandshakeErrors());
     } else {
         qCDebug(KSMTP_LOG) << "TLS negotiation done, the negotiated protocol is" << m_socket->sessionCipher().protocolString();
 

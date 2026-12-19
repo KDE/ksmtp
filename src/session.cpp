@@ -23,14 +23,12 @@
 using namespace KSmtp;
 
 Q_DECLARE_METATYPE(QSsl::SslProtocol)
-Q_DECLARE_METATYPE(KSslErrorUiData)
 
 SessionPrivate::SessionPrivate(Session *session)
     : QObject(session)
     , q(session)
 {
     qRegisterMetaType<QSsl::SslProtocol>();
-    qRegisterMetaType<KSslErrorUiData>();
 }
 
 SessionPrivate::~SessionPrivate()
@@ -40,10 +38,10 @@ SessionPrivate::~SessionPrivate()
     delete m_thread;
 }
 
-void SessionPrivate::handleSslError(const KSslErrorUiData &data)
+void SessionPrivate::handleSslError(const QString &hostName, const QSslConfiguration &configuration, const QList<QSslError> &errors)
 {
     QPointer<SessionThread> _t = m_thread;
-    const bool ignore = m_uiProxy && m_uiProxy->ignoreSslError(data);
+    const bool ignore = m_uiProxy && m_uiProxy->ignoreSslError(hostName, configuration, errors);
     if (_t) {
         _t->handleSslErrorResponse(ignore);
     }

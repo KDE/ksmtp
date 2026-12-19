@@ -8,11 +8,10 @@
 
 #include "ksmtp_export.h"
 
-#include "job.h"
-
+#include <QList>
 #include <QSharedPointer>
-
-class KSslErrorUiData;
+#include <QSslConfiguration>
+#include <QSslError>
 
 namespace KSmtp
 {
@@ -34,28 +33,30 @@ public:
      */
     virtual ~SessionUiProxy();
     /*!
-     * Show an SSL error and ask the user whether it should be ignored or not.
+     * Show the SSL \a errors reported for \a hostName and ask the user whether they should be ignored.
+     *
+     * \a configuration holds the peer certificate chain and the negotiated cipher.
+     *
      * The recommended KDE UI is the following:
      * \code
-     * #include <kio/ksslui.h>
-     * class UiProxy: public SessionUiProxy {
-     *   public:
-     *     bool ignoreSslError(const KSslErrorUiData& errorData) {
-     *       if (KIO::SslUi::askIgnoreSslErrors(errorData)) {
-     *         return true;
-     *       } else {
-     *        return false;
-     *       }
+     * #include <KIO/SslUi>
+     * #include <KSslErrorUiData>
+     *
+     * class UiProxy : public KSmtp::SessionUiProxy
+     * {
+     * public:
+     *     bool ignoreSslError(const QString &hostName, const QSslConfiguration &configuration, const QList<QSslError> &errors) override
+     *     {
+     *         return KIO::SslUi::askIgnoreSslErrors(KSslErrorUiData(hostName, configuration, errors), KIO::SslUi::RecallAndStoreRules);
      *     }
      * };
      * [...]
-     * Session session(server, port);
-     * UiProxy *proxy = new UiProxy();
-     * session.setUiProxy(proxy);
+     * KSmtp::Session session(server, port);
+     * session.setUiProxy(KSmtp::SessionUiProxy::Ptr(new UiProxy));
      * \endcode
-     * \a errorData contains details about the error.
-     * Returns true if the error can be ignored
+     *
+     * Returns true if the errors can be ignored.
      */
-    virtual bool ignoreSslError(const KSslErrorUiData &errorData) = 0;
+    virtual bool ignoreSslError(const QString &hostName, const QSslConfiguration &configuration, const QList<QSslError> &errors) = 0;
 };
 }
