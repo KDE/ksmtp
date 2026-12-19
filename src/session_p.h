@@ -24,7 +24,7 @@ class Job;
 class SessionThread;
 class ServerResponse;
 
-class KSMTP_EXPORT SessionPrivate : public QObject
+class SessionPrivate : public QObject
 {
     Q_OBJECT
 
