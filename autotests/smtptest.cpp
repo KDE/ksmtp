@@ -157,7 +157,7 @@ void SmtpTest::testLoginJob()
     loop.exec();
 
     auto login = new KSmtp::LoginJob(&session);
-    login->setPreferedAuthMode(mode);
+    login->setPreferredAuthMode(mode);
     login->setUserName(QStringLiteral("login"));
     login->setPassword(QStringLiteral("password"));
     login->exec();
@@ -249,7 +249,7 @@ void SmtpTest::testSendJob()
     auto send = new KSmtp::SendJob(&session);
     send->setData("From: foo@bar.com\r\nTo: bar@foo.com\r\nHello world.\r\n.\r\n.\r\n..\r\n.Foo\r\nEnd");
     send->setFrom(QStringLiteral("foo@bar.com"));
-    send->setTo({QStringLiteral("bar@foo.com")});
+    send->addRecipients({QStringLiteral("bar@foo.com")});
     send->exec();
 
     // Checking job error code:
@@ -347,7 +347,7 @@ void SmtpTest::testSendJobEai()
     auto send = new KSmtp::SendJob(&session);
     send->setData("Hello");
     send->setFrom(from);
-    send->setTo(to);
+    send->addRecipients(to);
     send->exec();
 
     QVERIFY2(send->error() == errorCode, qPrintable(QStringLiteral("Unexpected SendJob error: ") + send->errorString()));

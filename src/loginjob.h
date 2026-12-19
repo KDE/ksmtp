@@ -63,8 +63,9 @@ public:
     void setPassword(const QString &password);
 
     /*!
+     * Sets the authentication \a mode to use if the server supports it.
      */
-    void setPreferedAuthMode(AuthMode mode);
+    void setPreferredAuthMode(AuthMode mode);
     /*!
      */
     [[nodiscard]] AuthMode usedAuthMode() const;

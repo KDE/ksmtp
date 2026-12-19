@@ -61,7 +61,7 @@ public:
 
     QByteArray m_userName;
     QByteArray m_password;
-    LoginJob::AuthMode m_preferedAuthMode{LoginJob::Login};
+    LoginJob::AuthMode m_preferredAuthMode{LoginJob::Login};
     LoginJob::AuthMode m_actualAuthMode{LoginJob::UnknownAuth};
 
     sasl_conn_t *m_saslConn = nullptr;
@@ -93,7 +93,7 @@ void LoginJob::setPassword(const QString &password)
     d->m_password = password.toUtf8();
 }
 
-void LoginJob::setPreferedAuthMode(AuthMode mode)
+void LoginJob::setPreferredAuthMode(AuthMode mode)
 {
     Q_D(LoginJob);
 
@@ -101,7 +101,7 @@ void LoginJob::setPreferedAuthMode(AuthMode mode)
         qCWarning(KSMTP_LOG) << "LoginJob: Cannot set preferred authentication mode to Unknown";
         return;
     }
-    d->m_preferedAuthMode = mode;
+    d->m_preferredAuthMode = mode;
 }
 
 LoginJob::AuthMode LoginJob::usedAuthMode() const
@@ -157,8 +157,8 @@ bool LoginJobPrivate::selectAuthentication()
 {
     const QStringList availableModes = m_session->availableAuthModes();
 
-    if (availableModes.contains(QLatin1StringView(authCommand(m_preferedAuthMode)))) {
-        m_actualAuthMode = m_preferedAuthMode;
+    if (availableModes.contains(QLatin1StringView(authCommand(m_preferredAuthMode)))) {
+        m_actualAuthMode = m_preferredAuthMode;
     } else if (availableModes.contains(QLatin1StringView(authCommand(LoginJob::Login)))) {
         m_actualAuthMode = LoginJob::Login;
     } else if (availableModes.contains(QLatin1StringView(authCommand(LoginJob::Plain)))) {

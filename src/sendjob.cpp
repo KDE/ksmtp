@@ -71,22 +71,10 @@ void SendJob::setFrom(const QString &from)
     }
 }
 
-void SendJob::setTo(const QStringList &to)
+void SendJob::addRecipients(const QStringList &recipients)
 {
     Q_D(SendJob);
-    d->addRecipients(to);
-}
-
-void SendJob::setCc(const QStringList &cc)
-{
-    Q_D(SendJob);
-    d->addRecipients(cc);
-}
-
-void SendJob::setBcc(const QStringList &bcc)
-{
-    Q_D(SendJob);
-    d->addRecipients(bcc);
+    d->addRecipients(recipients);
 }
 
 void SendJob::setData(const QByteArray &data)

@@ -33,25 +33,19 @@ public:
     explicit SendJob(Session *session);
 
     /*!
-     * Set the sender email address
+     * Sets the sender address used in MAIL FROM.
+     *
+     * \a from can be a bare address or a "Display Name <address>" string, in which
+     * case only the part between angle brackets is used.
      */
     void setFrom(const QString &from);
 
     /*!
-     * Add recipients.
+     * Adds \a recipients to the envelope, each sent as RCPT TO.
      *
+     * Entries can be bare addresses or "Display Name <address>" strings. Empty entries are skipped.
      */
-    void setTo(const QStringList &to);
-
-    /*!
-     * Add recipients.
-     */
-    void setCc(const QStringList &cc);
-
-    /*!
-     * Add recipients.
-     */
-    void setBcc(const QStringList &bcc);
+    void addRecipients(const QStringList &recipients);
 
     /*!
      * Set the actual message data.
