@@ -196,6 +196,11 @@ void FakeServer::readClientPart(int scenarioNumber)
     QTcpSocket *clientSocket = m_clientSockets[scenarioNumber];
 
     while (!scenario.isEmpty() && scenario.first().startsWith("C: ")) {
+        // Wait for the next readyRead if the client hasn't sent a full line yet
+        if (!clientSocket->canReadLine()) {
+            m_scenarios[scenarioNumber] = scenario;
+            return;
+        }
         QByteArray line = clientSocket->readLine();
         QByteArray received = "C: " + line.trimmed();
         QByteArray expected = scenario.takeFirst();
